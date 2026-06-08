@@ -1,0 +1,112 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap');
+
+:host {
+  display: block;
+  height: 100dvh;
+  width: 100%;
+}
+
+/* ── LAYOUT DIVIDIDO ────────────────────── */
+.clothing-split-screen {
+  display: grid;
+  grid-template-columns: 1fr;
+  min-height: 100vh;
+  background: #fff;
+}
+
+@media (min-width: 992px) {
+  .clothing-split-screen {
+    grid-template-columns: 1fr 1fr; /* Divide la pantalla 50/50 en PC */
+  }
+}
+
+/* ── LADO IZQUIERDO (Tu app original) ───── */
+.login-shell {
+  display: flex;
+  flex-direction: column;
+  font-family: 'DM Sans', sans-serif;
+  height: 100%;
+  overflow-y: auto;
+}
+
+/* Top bar */
+.top-bar {
+  padding: 2.5rem 2.5rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+.brand-logo { display: flex; flex-direction: column; }
+.logo-text { font-family: 'Bebas Neue', sans-serif; font-size: 2.5rem; color: #111; letter-spacing: 0.08em; line-height: 1; }
+.logo-sub { font-size: 0.55rem; letter-spacing: 0.25em; color: #999; text-transform: uppercase; }
+
+/* Ocultamos esto por diseño, pero sigue en el DOM para Angular */
+.page-heading { display: none; }
+
+/* Main */
+.login-main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  padding: 0 2rem 4rem;
+}
+.form-wrapper {
+  width: 100%;
+  max-width: 420px;
+  margin-top: 1rem;
+}
+
+/* Tabs */
+.tabs { display: flex; border-bottom: 1px solid #ddd; margin-bottom: 2rem; }
+.tab-btn { background: none; border: none; padding: 0.75rem 1.5rem 0.75rem 0; font-family: 'DM Sans', sans-serif; font-size: 0.85rem; font-weight: 500; color: #999; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; text-transform: uppercase; }
+.tab-btn.active { color: #111; border-bottom-color: #111; }
+
+/* Form Header */
+.form-header { margin-bottom: 1.75rem; }
+.form-title { font-size: 1.1rem; text-transform: uppercase; color: #111; margin: 0 0 0.25rem; font-weight: 400; letter-spacing: 0.05em; }
+.form-subtitle { font-size: 0.82rem; color: #999; margin: 0; }
+
+/* Inputs y Formulario */
+.login-form { display: flex; flex-direction: column; gap: 1.25rem; }
+.field-group { display: flex; flex-direction: column; gap: 0.4rem; }
+.field-label { font-size: 0.8rem; font-weight: 400; color: #111; text-transform: uppercase; }
+.field-input-wrap { position: relative; display: flex; align-items: center; }
+.field-input { width: 100%; background: #fff; border: 1px solid #ccc; border-radius: 0; padding: 0.8rem 1rem; font-size: 0.9rem; font-family: 'DM Sans', sans-serif; color: #111; outline: none; transition: border-color 0.2s; box-sizing: border-box; }
+.field-input:focus { border-color: #111; }
+#password { padding-right: 4.5rem; }
+
+/* Botón Show/Hide */
+.toggle-pass { position: absolute; right: 1rem; background: none; border: none; padding: 0; cursor: pointer; color: #111; font-family: 'DM Sans', sans-serif; font-size: 0.75rem; font-weight: 500; text-transform: uppercase; }
+.toggle-pass:hover { text-decoration: underline; }
+
+/* Error (Bordes rectos, sin fondos rojos) */
+.error-bar { border: 1px solid #111; padding: 0.8rem; color: #111; font-size: 0.82rem; text-align: center; }
+
+/* Submit Button */
+.btn-submit { margin-top: 0.5rem; width: 100%; display: flex; align-items: center; justify-content: center; gap: 0.625rem; background: #111; color: #fff; border: 1px solid #111; border-radius: 0; padding: 1.1rem; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; transition: background 0.2s, color 0.2s; }
+.btn-submit:hover:not(:disabled) { background: #fff; color: #111; }
+.btn-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Loader animado para cuando envías datos a Postgres */
+.spinner { width: 14px; height: 14px; border: 2px solid rgba(0,0,0,0.3); border-top-color: currentColor; border-radius: 50%; animation: spin 0.7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Footer */
+.form-footer { text-align: center; padding-top: 0.75rem; font-size: 0.82rem; color: #999; }
+.link-register { color: #111; text-decoration: underline; font-weight: 500; margin-left: 5px; }
+.legal-text { margin-top: 3.5rem; font-size: 0.75rem; color: #999; line-height: 1.6; }
+
+/* ── LADO DERECHO (Imagen que se mueve) ── */
+.monograph-side { display: none; background: #000; overflow: hidden; position: relative; }
+@media (min-width: 992px) { .monograph-side { display: block; } }
+
+.monograph-img { 
+  width: 100%; 
+  height: 100%; 
+  object-fit: cover; 
+  animation: kenBurns 22s infinite alternate ease-in-out; 
+}
+@keyframes kenBurns { 
+  0% { transform: scale(1) translate(0, 0); } 
+  100% { transform: scale(1.15) translate(-2%, -1%); } 
+}

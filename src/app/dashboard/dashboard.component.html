@@ -1,0 +1,66 @@
+<div class="dashboard">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">
+        <span class="logo-text">CLOTHING</span>
+        <span class="logo-sub">For Successful Living</span>
+      </div>
+    </div>
+    <div class="user-info">
+      <span class="user-name">{{ user()?.name }}</span>
+      <button class="btn-logout" (click)="logout()">Cerrar sesión</button>
+    </div>
+  </header>
+ 
+  <main class="content">
+    <div class="welcome">
+      <h1>Bienvenido, <span class="accent">{{ user()?.name }}</span></h1>
+      <p>Temporada activa: Primavera / Verano 2025</p>
+    </div>
+ 
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon">👗</div>
+        <div class="card-info">
+          <span class="card-label">Prendas en venta</span>
+          <span class="card-value">2,847</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-icon">🆕</div>
+        <div class="card-info">
+          <span class="card-label">Nuevos SS25</span>
+          <span class="card-value">384</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-icon">📦</div>
+        <div class="card-info">
+          <span class="card-label">Temporada AW24</span>
+          <span class="card-value">612</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-icon">🏷️</div>
+        <div class="card-info">
+          <span class="card-label">Liquidación SS24</span>
+          <span class="card-value">107</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-icon">⚠️</div>
+        <div class="card-info">
+          <span class="card-label">Stock crítico</span>
+          <span class="card-value">63</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-icon">💳</div>
+        <div class="card-info">
+          <span class="card-label">Ventas del mes</span>
+          <span class="card-value">$184K</span>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>

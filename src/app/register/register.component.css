@@ -1,0 +1,145 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap');
+
+:host {
+  display: block;
+  height: 100dvh;
+  width: 100%;
+}
+
+/* ── LAYOUT DIVIDIDO COMPATIBLE ─────────── */
+.clothing-split-screen {
+  display: grid;
+  grid-template-columns: 1fr;
+  min-height: 100vh;
+  background: #fff;
+}
+
+@media (min-width: 992px) {
+  .clothing-split-screen {
+    grid-template-columns: 1fr 1fr; /* Mitad formulario, mitad monografía en PC */
+  }
+}
+
+/* ── LADO IZQUIERDO: CONTENEDOR ─────────── */
+.register-shell {
+  display: flex;
+  flex-direction: column;
+  font-family: 'DM Sans', sans-serif;
+  height: 100%;
+  overflow-y: auto;
+  background: #fff;
+}
+
+/* Top bar con alineación limpia a la izquierda */
+.top-bar {
+  padding: 2.5rem 2.5rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  background: transparent; /* Quitamos el fondo oscuro */
+}
+
+.brand-logo { display: flex; flex-direction: column; }
+.logo-text { font-family: 'Bebas Neue', sans-serif; font-size: 2.5rem; color: #111; letter-spacing: 0.08em; line-height: 1; }
+.logo-sub { font-size: 0.55rem; letter-spacing: 0.25em; color: #999; text-transform: uppercase; }
+
+/* Ocultado para mantener el minimalismo editorial */
+.page-heading { display: none; }
+
+/* Main Content */
+.register-main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  padding: 0 2rem 4rem;
+}
+
+.form-wrapper {
+  width: 100%;
+  max-width: 420px;
+}
+
+/* Tabs Estilo SSENSE */
+.tabs { display: flex; border-bottom: 1px solid #ddd; margin-bottom: 2rem; }
+.tab-btn { background: none; border: none; padding: 0.75rem 1.5rem 0.75rem 0; font-family: 'DM Sans', sans-serif; font-size: 0.85rem; font-weight: 500; color: #999; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; text-transform: uppercase; letter-spacing: 0.05em; }
+.tab-btn.active { color: #111; border-bottom-color: #111; }
+
+/* Form Header */
+.form-header { margin-bottom: 1.75rem; }
+.form-title { font-size: 1.1rem; text-transform: uppercase; color: #111; margin: 0 0 0.25rem; font-weight: 400; letter-spacing: 0.05em; }
+.form-subtitle { font-size: 0.82rem; color: #999; margin: 0; }
+
+/* Formulario y Campos Rectangulares */
+.register-form { display: flex; flex-direction: column; gap: 1.25rem; }
+.field-group { display: flex; flex-direction: column; gap: 0.4rem; }
+.field-label { font-size: 0.8rem; font-weight: 400; color: #111; text-transform: uppercase; }
+.field-input-wrap { position: relative; display: flex; align-items: center; }
+
+/* Removidos los iconos internos previos para un look despejado y limpio */
+.field-input { 
+  width: 100%; 
+  background: #fff; 
+  border: 1px solid #ccc; /* Borde completo de 1px */
+  border-radius: 0; 
+  padding: 0.8rem 1rem; 
+  font-size: 0.9rem; 
+  font-family: 'DM Sans', sans-serif; 
+  color: #111; 
+  outline: none; 
+  transition: border-color 0.2s; 
+  box-sizing: border-box; 
+}
+.field-input:focus { border-color: #111; }
+.field-input::placeholder { color: #bbb; }
+
+/* Espacio para los botones "SHOW" */
+#password, #confirm { padding-right: 4.5rem; }
+
+/* Botones Mostrar/Ocultar Texto puro */
+.toggle-pass { position: absolute; right: 1rem; background: none; border: none; padding: 0; cursor: pointer; color: #111; font-family: 'DM Sans', sans-serif; font-size: 0.75rem; font-weight: 500; text-transform: uppercase; }
+.toggle-pass:hover { text-decoration: underline; }
+
+/* Strength Bar */
+.strength-bar { display: flex; align-items: center; gap: 0.625rem; margin-top: 0.35rem; }
+.strength-track { flex: 1; height: 2px; background: #e5e5e5; border-radius: 0; overflow: hidden; }
+.strength-fill { height: 100%; transition: width 0.3s, background 0.3s; }
+.strength-label { font-size: 0.7rem; font-weight: 500; min-width: 42px; text-transform: uppercase; }
+
+/* Hints */
+.field-hint { font-size: 0.75rem; margin-top: 0.25rem; display: block; }
+.field-hint.error { color: #111; font-weight: 500; } /* Mensaje elegante */
+.field-hint.success { color: #27ae60; }
+
+/* Alertas mínimas sin colores invasivos */
+.alert { border: 1px solid #111; padding: 0.8rem; font-size: 0.82rem; text-align: center; }
+.error-bar { background: #fff; color: #111; border-color: #111; }
+.success-bar { background: #fff; color: #27ae60; border-color: #27ae60; }
+
+/* Botón Submit Bloque */
+.btn-submit { margin-top: 0.5rem; width: 100%; display: flex; align-items: center; justify-content: center; gap: 0.625rem; background: #111; color: #fff; border: 1px solid #111; border-radius: 0; padding: 1.1rem; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; transition: background 0.2s, color 0.2s; }
+.btn-submit:hover:not(:disabled) { background: #fff; color: #111; }
+.btn-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.spinner { width: 14px; height: 14px; border: 2px solid rgba(0,0,0,0.3); border-top-color: currentColor; border-radius: 50%; animation: spin 0.7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Footer y Textos Legales */
+.form-footer { text-align: center; padding-top: 0.75rem; font-size: 0.82rem; color: #999; }
+.link-login { color: #111; text-decoration: underline; font-weight: 500; margin-left: 5px; }
+.legal-text { margin-top: 3.5rem; font-size: 0.75rem; color: #999; line-height: 1.6; }
+
+/* ── LADO DERECHO: MONOGRAFÍA EN MOVIMIENTO ── */
+.monograph-side { display: none; background: #000; overflow: hidden; position: relative; }
+@media (min-width: 992px) { .monograph-side { display: block; } }
+
+.monograph-img { 
+  width: 100%; 
+  height: 100%; 
+  object-fit: cover; 
+  animation: kenBurnsRegistro 22s infinite alternate ease-in-out; 
+}
+
+@keyframes kenBurnsRegistro { 
+  0% { transform: scale(1) translate(0, 0); } 
+  100% { transform: scale(1.15) translate(-1.5%, -2%); } 
+}

@@ -1,0 +1,102 @@
+<div class="clothing-split-screen">
+
+  <div class="login-shell">
+
+    <header class="top-bar">
+      <div class="brand-logo">
+        <span class="logo-text">CLOTHING</span>
+        <span class="logo-sub">For Successful Living</span>
+      </div>
+    </header>
+
+    <div class="page-heading">
+      <h2>Bienvenido a Clothing</h2>
+    </div>
+
+    <main class="login-main">
+      <div class="form-wrapper">
+
+        <div class="tabs">
+          <button type="button" class="tab-btn active">Login</button>
+          <button type="button" class="tab-btn" routerLink="/register">Suscríbete</button>
+        </div>
+
+        <div class="form-header">
+          <h1 class="form-title">Iniciar sesión</h1>
+          <p class="form-subtitle">Ingresa tus datos para continuar</p>
+        </div>
+
+        <form class="login-form" (ngSubmit)="onSubmit()">
+
+          <div class="field-group" [class.has-value]="email()">
+            <label class="field-label" for="email">Email address</label>
+            <div class="field-input-wrap">
+              <input
+                id="email"
+                type="email"
+                class="field-input"
+                placeholder="usuario@empresa.com"
+                [value]="email()"
+                (input)="email.set($any($event.target).value)"
+                autocomplete="email"
+              />
+            </div>
+          </div>
+
+          <div class="field-group" [class.has-value]="password()">
+            <label class="field-label" for="password">Password</label>
+            <div class="field-input-wrap">
+              <input
+                id="password"
+                [type]="showPassword() ? 'text' : 'password'"
+                class="field-input"
+                placeholder="••••••••"
+                [value]="password()"
+                (input)="password.set($any($event.target).value)"
+                autocomplete="current-password"
+              />
+              <button type="button" class="toggle-pass" (click)="togglePassword()">
+                @if (showPassword()) {
+                  <span>HIDE</span>
+                } @else {
+                  <span>SHOW</span>
+                }
+              </button>
+            </div>
+          </div>
+
+          @if (errorMessage()) {
+            <div class="error-bar">
+              <span>{{ errorMessage() }}</span>
+            </div>
+          }
+
+          <button type="submit" class="btn-submit" [class.loading]="isLoading()" [disabled]="isLoading()">
+            @if (isLoading()) {
+              <span class="spinner"></span>
+              <span>VERIFICANDO...</span>
+            } @else {
+              <span>INICIAR SESIÓN</span>
+            }
+          </button>
+
+          <div class="form-footer">
+            <span>¿No tienes cuenta?</span>
+            <a routerLink="/register" class="link-register">Regístrate</a>
+          </div>
+          
+          <div class="legal-text">
+            <p>When you create an account, we collect your personal data to enhance your shopping experience.</p>
+            <p>To find out more, please visit our Privacy Policy.</p>
+          </div>
+
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <div class="monograph-side">
+  <img src="https://scontent.fgdl9-1.fna.fbcdn.net/v/t39.30808-6/482236979_1045538084286805_4233843341589031869_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x1124&ctp=s2048x1124&_nc_cat=111&ccb=1-7&_nc_sid=cc71e4&_nc_ohc=Z7elcnRddfYQ7kNvwFjAZtQ&_nc_oc=AdoujFMwspPlUZjR-VllJOuoGbtymUtPfSLgUAvB8VC7P8A3vEVi0-rWt4DVD6wpsh-A49gfzCH0kHWwzJBmP8AS&_nc_zt=23&_nc_ht=scontent.fgdl9-1.fna&_nc_gid=CeS5nYtNyX42WdmBvqRapw&_nc_ss=7b289&oh=00_Af-M_cGuQBICM6pASEVzsOp4-dXdWV-L4I_mlkiIa-W6rg&oe=6A2BDBD1" alt="Clothing Showcase" class="monograph-img">
+  </div> 
+
+</div>
